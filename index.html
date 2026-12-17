@@ -16,7 +16,7 @@
 <div class="actions"><a class="primary" href="https://sdu-campus-assistant-jade.vercel.app/">Open Campus Assistant</a><a href="https://github.com/Madi007234/SDU-Campus-3D">GitHub</a></div>
 </header>
 <section class="viewer" aria-label="Interactive campus model">
-<model-viewer id="model" src="SDU_Blocks_v13.glb" alt="Approximate three-dimensional model of SDU campus buildings" camera-controls touch-action="pan-y" auto-rotate shadow-intensity="0.65" camera-orbit="45deg 60deg auto" interaction-prompt="auto" loading="eager"></model-viewer>
+<model-viewer id="model" src="SDU_Blocks_v13.glb" alt="Approximate three-dimensional model of SDU campus buildings" camera-controls touch-action="pan-y" auto-rotate shadow-intensity="0.65" camera-orbit="45deg 60deg 75%" interaction-prompt="none" loading="eager"></model-viewer>
 <div class="status" id="status" role="status">Loading 3D model (12.4 MB)…</div>
 <div class="controls"><button id="rotation" aria-pressed="true">Pause rotation</button><button id="reset">Reset view</button><a href="SDU_Blocks_v13.glb" download>Download GLB</a></div>
 </section>
@@ -25,11 +25,11 @@
 </main>
 <script>
 const model=document.getElementById('model'), status=document.getElementById('status'), rotation=document.getElementById('rotation');
-model.addEventListener('progress',e=>{status.textContent='Loading 3D model — '+Math.round(e.detail.totalProgress*100)+'%';});
+model.addEventListener('progress',e=>{const pct=Math.round(e.detail.totalProgress*100);status.textContent=pct>=100?'Ready to explore':'Loading 3D model — '+pct+'%';});
 model.addEventListener('load',()=>{status.textContent='Ready to explore';});
 model.addEventListener('error',()=>{status.textContent='Unable to load the model. Refresh or download the GLB file.';});
 rotation.addEventListener('click',()=>{const playing=model.hasAttribute('auto-rotate');model.toggleAttribute('auto-rotate',!playing);rotation.textContent=playing?'Start rotation':'Pause rotation';rotation.setAttribute('aria-pressed',String(!playing));});
-document.getElementById('reset').addEventListener('click',()=>{model.cameraTarget='auto auto auto';model.cameraOrbit='45deg 60deg auto';model.fieldOfView='auto';model.jumpCameraToGoal();});
+document.getElementById('reset').addEventListener('click',()=>{model.cameraTarget='auto auto auto';model.cameraOrbit='45deg 60deg 75%';model.fieldOfView='auto';model.jumpCameraToGoal();});
 setTimeout(()=>{if(!customElements.get('model-viewer'))status.textContent='The 3D viewer could not initialize. Check your internet connection or download the GLB.';},12000);
 </script>
 </body></html>

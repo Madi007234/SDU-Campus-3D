@@ -2,11 +2,11 @@
 
 Personal portfolio of my 3D modeling and integration work for **SDU Campus Assistant**, a university team project.
 
-**Author:** Madiyar Kystaubay — 3D Designer & Integrator
+**Author:** Madiyar Kystaubay - 3D Designer & Integrator
 
 ## Live demo
 
-- [SDU Campus Assistant](https://sdu-campus-assistant-jade.vercel.app/) — open Campus Tour to explore the interactive model.
+- [SDU Campus Assistant](https://sdu-campus-assistant-jade.vercel.app/) - open Campus Tour to explore the interactive model.
 - [Full team application (personal fork)](https://github.com/Madi007234/sdu-campus-assistant)
 - [Original team repository](https://github.com/sdhd-dev/sdu-campus-assistant)
 
